@@ -1,0 +1,63 @@
+#!/bin/bash
+
+# Publish package to npm registry
+# Target file: npm
+
+set -e
+
+echo "Publishing near-social-graph-explorer to npm registry..."
+
+# Ensure we're in the correct directory
+if [ ! -f "package.json" ]; then
+  echo "Error: package.json not found in current directory"
+  exit 1
+fi
+
+# Check if npm is installed and logged in
+if ! command -v npm &> /dev/null; then
+  echo "Error: npm is not installed"
+  exit 1
+fi
+
+# Check npm login status
+if ! npm whoami &> /dev/null; then
+  echo "Error: not logged in to npm. Please run 'npm login' first."
+  exit 1
+fi
+
+# Set package name and version
+PACKAGE_NAME="@claudenear/mcp-social-graph"
+PACKAGE_VERSION=$(node -p "require('./package.json').version")
+
+# Check if package already exists
+if npm view "$PACKAGE_NAME" --json &> /dev/null; then
+  echo "Package $PACKAGE_NAME already exists in npm registry"
+  echo "Please increment the version in package.json before publishing"
+  exit 1
+fi
+
+# Build the package
+echo "Building package..."
+npm run build
+
+# Publish to npm
+echo "Publishing $PACKAGE_NAME@$PACKAGE_VERSION to npm registry..."
+npm publish --access public
+
+# Verify the package was published
+echo "Verifying package publication..."
+if npm view "$PACKAGE_NAME" --json &> /dev/null; then
+  echo "✅ Package $PACKAGE_NAME@$PACKAGE_VERSION successfully published to npm registry"
+  echo "📦 Available at: https://www.npmjs.com/package/$PACKAGE_NAME"
+else
+  echo "❌ Failed to verify package publication"
+  exit 1
+fi
+
+# Update package.json to include npm registry info
+if ! grep -q "registry" package.json; then
+  echo "Updating package.json with registry information..."
+  jq '.registry = "https://registry.npmjs.org/"' package.json > temp.json && mv temp.json package.json
+fi
+
+echo "Publishing completed successfully!"

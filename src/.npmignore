@@ -1,0 +1,12 @@
+node_modules
+.git
+.env*
+.tsconfig*
+test/
+tests/
+*.test.ts
+*.spec.ts
+coverage/
+.nyc_output/
+__tests__/
+dist/

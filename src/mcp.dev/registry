@@ -1,0 +1,27 @@
+{
+  "servers": [
+    {
+      "name": "@claudenear/mcp-social-graph",
+      "description": "MCP Server for exploring NEAR's social graph",
+      "version": "1.0.0",
+      "url": "https://www.npmjs.com/package/@claudenear/mcp-social-graph",
+      "tools": [
+        "getFollowing",
+        "getFollowers",
+        "getPosts",
+        "searchPosts",
+        "getUserProfile"
+      ],
+      "keywords": [
+        "mcp",
+        "near",
+        "social",
+        "graph",
+        "explorer"
+      ],
+      "license": "MIT",
+      "author": "",
+      "repository": "https://github.com/your-username/near-social-graph-explorer.git"
+    }
+  ]
+}

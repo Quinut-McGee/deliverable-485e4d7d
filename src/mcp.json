@@ -1,0 +1,98 @@
+{
+  "name": "near-social-graph-explorer",
+  "description": "MCP Server for exploring NEAR's social graph",
+  "version": "1.0.0",
+  "schemaVersion": "1.0",
+  "tools": [
+    {
+      "name": "getFollowing",
+      "description": "Fetch the list of users a given user is following on NEAR Social",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "The NEAR account ID of the user"
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      }
+    },
+    {
+      "name": "getFollowers",
+      "description": "Fetch the list of users who follow a given user on NEAR Social",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "The NEAR account ID of the user"
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      }
+    },
+    {
+      "name": "getPosts",
+      "description": "Retrieve recent posts from NEAR Social by a specific user",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "The NEAR account ID of the user"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of posts to retrieve",
+            "default": 10
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      }
+    },
+    {
+      "name": "searchPosts",
+      "description": "Search for posts containing a specific keyword or hashtag on NEAR Social",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword or hashtag to search for"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to return",
+            "default": 10
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "getUserProfile",
+      "description": "Fetch the profile information of a NEAR user on NEAR Social",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "The NEAR account ID of the user"
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      }
+    }
+  ]
+}
